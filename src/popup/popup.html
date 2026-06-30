@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>OCR 單字卡</title>
+    <style>
+      :root { color-scheme: light; }
+      body {
+        width: 260px;
+        margin: 0;
+        padding: 16px;
+        font: 14px/1.5 system-ui, "Segoe UI", "Microsoft JhengHei", sans-serif;
+        background: #f7f8fa;
+        color: #1a1a1a;
+      }
+      h1 {
+        font-size: 15px;
+        margin: 0 0 4px;
+      }
+      .sub {
+        font-size: 12px;
+        color: #6b7280;
+        margin: 0 0 14px;
+      }
+      button {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        width: 100%;
+        box-sizing: border-box;
+        padding: 11px 12px;
+        margin-bottom: 10px;
+        border: 1px solid #e2e5ea;
+        border-radius: 9px;
+        background: #fff;
+        font-size: 14px;
+        color: #1a1a1a;
+        cursor: pointer;
+        text-align: left;
+      }
+      button:hover { background: #eef2ff; border-color: #c7d2fe; }
+      button .ico { font-size: 18px; }
+      .primary { background: #4f8cff; color: #fff; border-color: #4f8cff; }
+      .primary:hover { background: #3b78f0; }
+      .hint {
+        font-size: 11px;
+        color: #9ca3af;
+        margin-top: 6px;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>OCR 單字卡</h1>
+    <p class="sub">框選網頁上的英文單字，自動翻譯並收藏。</p>
+
+    <button id="open-list" class="primary">
+      <span class="ico">📚</span>
+      <span>開啟單字列表</span>
+    </button>
+
+    <button id="open-settings">
+      <span class="ico">⚙️</span>
+      <span>設定（翻譯語言）</span>
+    </button>
+
+    <p class="hint">免費使用，不需 API key。在網頁上按 Ctrl+Shift+S 或右鍵選「OCR 框選單字」即可開始。</p>
+
+    <script src="popup.js"></script>
+  </body>
+</html>

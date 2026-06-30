@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>我的單字卡</title>
+    <link rel="stylesheet" href="wordlist.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="title">
+        <span class="logo">📚</span>
+        <h1>我的單字卡</h1>
+        <span id="count" class="count"></span>
+      </div>
+      <div class="actions">
+        <input id="search" type="search" placeholder="搜尋單字 / 翻譯…" />
+        <button id="settings-btn" class="ghost">🔑 設定</button>
+      </div>
+    </header>
+
+    <main>
+      <div id="empty" class="empty" hidden>
+        <p>還沒有任何單字卡。</p>
+        <p class="empty-hint">到任一網頁按 <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>S</kbd> 或右鍵選「OCR 框選單字」開始收藏。</p>
+      </div>
+      <div id="grid" class="grid"></div>
+    </main>
+
+    <script src="wordlist.js" type="module"></script>
+  </body>
+</html>

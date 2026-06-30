@@ -1,0 +1,61 @@
+{
+  "manifest_version": 3,
+  "name": "OCR 單字卡 - 框選查單字",
+  "version": "1.0.0",
+  "description": "在任意網頁拖曳框選英文單字，OCR 辨識後由 AI 提供中文翻譯、詞性與例句，並存成單字卡。",
+  "permissions": [
+    "activeTab",
+    "contextMenus",
+    "commands",
+    "storage",
+    "scripting",
+    "offscreen"
+  ],
+  "host_permissions": [
+    "https://api.dictionaryapi.dev/*",
+    "https://translate.googleapis.com/*",
+    "https://api.mymemory.translated.net/*",
+    "<all_urls>"
+  ],
+  "background": {
+    "service_worker": "src/background.js",
+    "type": "module"
+  },
+  "action": {
+    "default_popup": "src/popup/popup.html",
+    "default_title": "OCR 單字卡",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "options_page": "src/options/options.html",
+  "content_security_policy": {
+    "extension_pages": "script-src 'self' 'wasm-unsafe-eval'; object-src 'self'"
+  },
+  "commands": {
+    "activate-ocr": {
+      "suggested_key": {
+        "default": "Ctrl+Shift+S",
+        "mac": "Command+Shift+S"
+      },
+      "description": "啟動 OCR 框選單字"
+    }
+  },
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "src/content/content.css",
+        "vendor/*",
+        "src/offscreen/offscreen.html"
+      ],
+      "matches": ["<all_urls>"]
+    }
+  ]
+}

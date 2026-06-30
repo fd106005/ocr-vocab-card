@@ -1,0 +1,89 @@
+/* 框選 overlay 與翻譯 tooltip 樣式（注入頁面，盡量用高 z-index 與獨立命名避免衝突） */
+
+.ocrcard-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483646;
+  cursor: crosshair;
+  background: rgba(0, 0, 0, 0.18);
+}
+
+.ocrcard-rect {
+  position: fixed;
+  border: 2px solid #4f8cff;
+  background: rgba(79, 140, 255, 0.18);
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.6);
+  pointer-events: none;
+}
+
+.ocrcard-hint {
+  position: fixed;
+  top: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(20, 20, 20, 0.85);
+  color: #fff;
+  font: 13px/1.4 system-ui, "Segoe UI", sans-serif;
+  padding: 6px 14px;
+  border-radius: 999px;
+  pointer-events: none;
+}
+
+.ocrcard-tip {
+  position: fixed;
+  z-index: 2147483647;
+  min-width: 200px;
+  max-width: 300px;
+  background: #ffffff;
+  color: #1a1a1a;
+  border: 1px solid #e2e2e2;
+  border-radius: 10px;
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.22);
+  padding: 12px 14px;
+  font: 14px/1.5 system-ui, "Segoe UI", "Microsoft JhengHei", sans-serif;
+}
+
+.ocrcard-close {
+  position: absolute;
+  top: 4px;
+  right: 6px;
+  border: none;
+  background: transparent;
+  font-size: 18px;
+  line-height: 1;
+  color: #999;
+  cursor: pointer;
+  padding: 2px 4px;
+}
+.ocrcard-close:hover { color: #333; }
+
+.ocrcard-word {
+  font-size: 18px;
+  font-weight: 700;
+  margin-bottom: 2px;
+}
+
+.ocrcard-trans { color: #333; }
+
+.ocrcard-saved {
+  margin-top: 8px;
+  font-size: 12px;
+  color: #16a34a;
+}
+
+.ocrcard-error { color: #dc2626; font-size: 13px; padding-right: 8px; }
+
+.ocrcard-spinner {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  border: 2px solid #cdd5e0;
+  border-top-color: #4f8cff;
+  border-radius: 50%;
+  vertical-align: -2px;
+  animation: ocrcard-spin 0.7s linear infinite;
+}
+
+@keyframes ocrcard-spin {
+  to { transform: rotate(360deg); }
+}

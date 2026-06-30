@@ -1,0 +1,15 @@
+# 編輯器 / 工具本機設定
+.claude/
+.vscode/
+.idea/
+
+# 作業系統雜檔
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+.DS_Store
+
+# 暫存 / 記錄檔
+*.log
+*.tmp
+node_modules/
