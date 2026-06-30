@@ -6,7 +6,8 @@ const WORDS_KEY = 'words';
 const SETTINGS_KEY = 'settings';
 
 const DEFAULT_SETTINGS = {
-  targetLang: 'zh-TW' // 翻譯目標語言：zh-TW（繁中）/ zh-CN（簡中）
+  targetLang: 'zh-TW', // 翻譯目標語言：zh-TW（繁中）/ zh-CN（簡中）
+  sortMode: 'date' // 單字列表排序：date（建立日期）/ alpha（字母）/ random（隨機）
 };
 
 /** 取得所有單字（已排序：置頂優先，其次時間新到舊） */

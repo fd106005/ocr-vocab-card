@@ -45,6 +45,9 @@ body {
   font-size: 14px;
 }
 .ghost:hover { background: #f0f3ff; }
+select.ghost { padding: 8px 10px; }
+
+.sort-label { font-size: 13px; color: #6b7280; }
 
 main { padding: 24px; max-width: 1200px; margin: 0 auto; }
 

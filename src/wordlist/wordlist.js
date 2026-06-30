@@ -1,12 +1,15 @@
 // 單字列表（卡片版面）
-import { getWords, deleteWord, togglePin } from '../lib/storage.js';
+import { getWords, deleteWord, togglePin, getSettings, saveSettings } from '../lib/storage.js';
 
 const grid = document.getElementById('grid');
 const emptyEl = document.getElementById('empty');
 const countEl = document.getElementById('count');
 const searchEl = document.getElementById('search');
+const sortEl = document.getElementById('sort');
 
 let allWords = [];
+let sortMode = 'date'; // date / alpha / random
+const randomKeys = new Map(); // id → 隨機鍵（讓「隨機」排序在重繪間保持穩定）
 
 document.getElementById('settings-btn').addEventListener('click', () => {
   if (chrome.runtime.openOptionsPage) chrome.runtime.openOptionsPage();
@@ -15,25 +18,36 @@ document.getElementById('settings-btn').addEventListener('click', () => {
 
 searchEl.addEventListener('input', render);
 
+sortEl.addEventListener('change', () => {
+  sortMode = sortEl.value;
+  if (sortMode === 'random') reshuffle(); // 每次選「隨機」重新洗牌
+  saveSettings({ sortMode }); // 記住偏好
+  render();
+});
+
 // storage 變動 → 即時同步
 chrome.storage.onChanged.addListener((changes, area) => {
   if (area === 'local' && changes.words) load();
 });
 
 async function load() {
+  const settings = await getSettings();
+  sortMode = settings.sortMode || 'date';
+  sortEl.value = sortMode;
   allWords = await getWords();
   render();
 }
 
 function render() {
   const q = searchEl.value.trim().toLowerCase();
-  const words = q
+  const filtered = q
     ? allWords.filter(
         (w) =>
           w.word.toLowerCase().includes(q) ||
           (w.translation || '').toLowerCase().includes(q)
       )
     : allWords;
+  const words = applySort(filtered);
 
   countEl.textContent = allWords.length ? `共 ${allWords.length} 個單字` : '';
   grid.innerHTML = '';
@@ -51,6 +65,34 @@ function render() {
   emptyEl.hidden = true;
 
   for (const w of words) grid.appendChild(buildCard(w));
+}
+
+// 套用排序：置頂卡片永遠在前（維持原置頂順序），其餘依所選方式排序
+function applySort(list) {
+  const pinned = list.filter((w) => w.pinned);
+  const rest = list.filter((w) => !w.pinned);
+
+  if (sortMode === 'alpha') {
+    rest.sort((a, b) =>
+      a.word.toLowerCase().localeCompare(b.word.toLowerCase(), 'en')
+    );
+  } else if (sortMode === 'random') {
+    rest.sort((a, b) => randKey(a.id) - randKey(b.id));
+  } else {
+    // date：新到舊
+    rest.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+  }
+
+  return [...pinned, ...rest];
+}
+
+function randKey(id) {
+  if (!randomKeys.has(id)) randomKeys.set(id, Math.random());
+  return randomKeys.get(id);
+}
+
+function reshuffle() {
+  randomKeys.clear();
 }
 
 function buildCard(w) {
